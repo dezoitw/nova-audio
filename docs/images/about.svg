@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="46" viewBox="0 0 250 46" role="img" aria-label="O que é o NOVA Audio?">
+  <rect width="250" height="46" rx="12" fill="#77e1c0"/>
+  <g stroke="#112c32" stroke-width="2" stroke-linecap="round" fill="none">
+    <circle cx="25" cy="23" r="9"/><path d="M25 22v5m0-9v.3"/>
+  </g>
+  <text x="46" y="28.5" fill="#112c32" font-family="Arial, sans-serif" font-size="16" font-weight="bold">O que é o NOVA Audio?</text>
+</svg>
