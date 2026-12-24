@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/dezoitw/nova-audio/releases/latest"><img src="docs/images/download.svg" width="270" alt="Baixar o instalador do NOVA Audio para Windows"></a>
+  <a href="https://github.com/dezoitw/nova-audio/releases/download/v0.18.83/NovaAudio-Setup-0.18.83-Preview.exe"><img src="docs/images/download.svg" width="270" alt="Baixar o instalador do NOVA Audio para Windows"></a>
 </p>
 
 <p align="center">
-  <strong>Prévia para testes</strong> · Na página da versão, escolha o arquivo <code>.exe</code>.<br>
+  <strong>Prévia para testes</strong> · Download direto do instalador <code>.exe</code> para Windows.<br>
   <a href="https://github.com/dezoitw/nova-audio/releases">Todas as versões</a> &nbsp;·&nbsp;
   <a href="#primeiros-passos">Primeiros passos</a> &nbsp;·&nbsp;
   <a href="https://github.com/dezoitw/nova-audio/issues">Relatar um problema</a>
