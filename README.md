@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/dezoitw/nova-audio/releases/download/v0.18.86/NovaAudio-Setup-0.18.86-Preview.exe"><img src="docs/images/download.svg" width="270" alt="Baixar o instalador do NOVA Audio para Windows"></a>
+  <a href="https://github.com/dezoitw/nova-audio/releases/download/v0.18.87/NovaAudio-Setup-0.18.87-Preview.exe"><img src="docs/images/download.svg" width="270" alt="Baixar o instalador do NOVA Audio para Windows"></a>
 </p>
 
 <p align="center">
