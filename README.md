@@ -1,76 +1,90 @@
-<p align="center">
-  <img src="docs/images/nova.png" width="96" alt="Logo do NOVA Audio">
-</p>
-
-<h1 align="center">NOVA Audio</h1>
+# ![NOVA Audio — Console para Windows](docs/images/console.svg)
 
 <p align="center">
-  <strong>Mixer de áudio para Windows com motor em Rust</strong><br>
-  Controle o volume de cada aplicativo, trate a voz e escolha o que vai para o fone, a chamada ou a transmissão.
+  <strong>Ouça o jogo, a chamada e a música no mesmo fone. Escolha o que cada pessoa ouve.</strong><br>
+  Mixer para Windows com motor em Rust, canais virtuais e efeitos de voz em tempo real.
 </p>
-
 <p align="center">
-  <a href="https://github.com/dezoitw/nova-audio/releases/download/v0.18.99/NovaAudio-Setup-0.18.99-Preview.exe"><img src="docs/images/download.svg" width="270" alt="Baixar o instalador do NOVA Audio para Windows"></a>
+  <a href="https://github.com/dezoitw/nova-audio/releases/download/v0.18.99/NovaAudio-Setup-0.18.99-Preview.exe"><img src="docs/images/download.svg" width="270" alt="Baixar NOVA Audio para Windows"></a><br>
+  <sub>Windows x64 · Instalador EXE · Prévia para testes</sub>
 </p>
-
 <p align="center">
-  <strong>Prévia para testes</strong> · Download direto do instalador <code>.exe</code> para Windows.<br>
-  <a href="https://github.com/dezoitw/nova-audio/releases">Todas as versões</a> &nbsp;·&nbsp;
-  <a href="#primeiros-passos">Primeiros passos</a> &nbsp;·&nbsp;
-  <a href="https://github.com/dezoitw/nova-audio/issues">Relatar um problema</a>
+  <a href="#primeiros-passos">Primeiros passos</a> &nbsp; · &nbsp;
+  <a href="#sound-system">Sound System</a> &nbsp; · &nbsp;
+  <a href="#galeria">Galeria</a> &nbsp; · &nbsp;
+  <a href="https://github.com/dezoitw/nova-audio/releases/latest">Novidades</a>
 </p>
 
-[![Mixer do NOVA Audio com entradas, medidores de nível, efeitos e saídas físicas e virtuais](docs/images/desk-main.png)](docs/images/desk-main.png)
+[![Mixer com canais de entrada à esquerda, aplicativos no centro e saídas à direita](docs/images/desk-main.png)](docs/images/desk-main.png)
 
-<p align="center"><sub>Console 0.18.82 em modo de demonstração. Clique nas imagens para ampliar.</sub></p>
-
-## O que você pode fazer
-
-| Controle | Na prática |
-| --- | --- |
-| **Mixagem por aplicativo** | Abaixe o jogo sem mudar o volume da chamada ou do microfone. |
-| **Saídas independentes** | Use A1–A8 para dispositivos físicos e B1–B3 para enviar mixes virtuais a outros aplicativos. |
-| **Tratamento de voz** | Reduza o ruído de fundo, controle os picos com o compressor e ajuste o gate para os momentos de silêncio. |
-| **Ducking** | Reduza a música automaticamente enquanto você fala e ajuste quanto tempo ela leva para voltar. |
-
-## Equalização e plugins
-
-<table>
-<tr>
-  <th width="50%">Equalizador de seis bandas</th>
-  <th width="50%">Efeitos VST3</th>
-</tr>
-<tr>
-  <td valign="top"><a href="docs/images/equalizer.png"><img src="docs/images/equalizer.png" alt="Equalizador com frequência, ganho e largura de banda por filtro"></a></td>
-  <td valign="top"><a href="docs/images/plugins-vst3.png"><img src="docs/images/plugins-vst3.png" alt="Cadeia de plugins VST3 de uma entrada em modo de prévia"></a></td>
-</tr>
-<tr>
-  <td valign="top">Ajuste frequência, ganho e largura de banda. Compare duas regulagens com A e B.</td>
-  <td valign="top">Combine até quatro efeitos por entrada. Mude a ordem e use o bypass para ouvir a diferença.</td>
-</tr>
-</table>
+<p align="center"><sub>Console 0.18.99 em demonstração · Clique nas capturas para ampliar.</sub></p>
 
 ## Primeiros passos
 
-1. Baixe o instalador na [página de versões](https://github.com/dezoitw/nova-audio/releases). Se o NOVA já estiver aberto, encerre pelo menu antes de instalar manualmente.
-2. Para usar os canais virtuais, inclua os drivers de áudio na instalação. O Windows pode pedir permissão de administrador.
-3. Abra o NOVA e selecione seu fone em **A1**. Em **Stereo Input 1**, escolha o microfone. Fale e confira se o medidor se move.
+1. **Instale o NOVA.** Para usar os canais virtuais, inclua os drivers durante a instalação. O Windows pode solicitar permissão de administrador e reinicialização.
+2. **Conecte o fone.** Em **A1**, selecione o dispositivo em que você quer ouvir o áudio. Em **Stereo Input 1**, escolha seu microfone.
+3. **Ouça os aplicativos.** Defina **AUX Input** como saída padrão do Windows. No canal AUX do NOVA, ligue **A1**.
+4. **Envie sua voz.** Ligue **B1** no canal do microfone. Escolha a saída virtual B1 como microfone no aplicativo de chamada.
 
 ### Discord sem eco
 
-Para ouvir a chamada no fone e enviar apenas o microfone tratado para o Discord, use estas duas rotas.
+| Canal no NOVA | A1 · Seu fone | B1 · Quem está na chamada |
+| :--- | :---: | :---: |
+| Stereo Input 1 · Microfone | Opcional | Ligado |
+| Virtual Input · Discord | Ligado | Desligado |
+| AUX Input · Jogo e música | Ligado | Desligado |
 
-| No Discord | No NOVA Audio |
-| --- | --- |
-| **Entrada** → dispositivo virtual B1 | Ative **B1** no canal do microfone. Deixe os demais envios para B1 desligados. |
-| **Saída** → Virtual Input | Ative **A1** no canal Virtual Input. Mantenha **B1** desligado nesse canal para evitar que a chamada volte aos participantes. |
+No Discord, escolha **Virtual Input** como saída de áudio. Mantenha B1 desligado nesse canal para que os participantes não recebam a própria voz de volta. Para compartilhar música, ligue B1 apenas no canal em que ela toca.
 
-Se quiser ouvir a própria voz no fone, ative **A1** também no canal do microfone.
+## Sound System
+
+Ajuste o corte de frequência, a fase e o atraso de cada saída. Use o equalizador de **31 bandas** e alterne entre os bancos **A e B** para comparar duas curvas no mesmo trecho de música.
+
+[![NOVA Sound System com filtros por saída, limitador e equalizador gráfico de 31 bandas](docs/images/sound-system.png)](docs/images/sound-system.png)
+
+### Mixer completo ou Hi-Res?
+
+| | Mixer completo | Hi-Res direto |
+| :--- | :--- | :--- |
+| Taxa | 48 kHz por padrão | 44,1 a 192 kHz conforme os dispositivos |
+| Roteamento | Vários canais e saídas | Uma entrada estéreo e uma saída física em WASAPI exclusivo |
+| Processamento | EQ, efeitos, plugins e transmissão | Volume e mute, com ganho total limitado a 0 dB |
+
+Em **Dispositivos → Hi-Res**, consulte as taxas disponíveis para o par selecionado. Para evitar conversão na origem, use a mesma taxa no player.
+
+> [!IMPORTANT]
+> A rota direta desativa o crossover e o limitador. Se suas caixas dependem desses filtros, mantenha o mixer completo.
+
+## Galeria
+
+| Temas personalizados | Automações |
+| :--- | :--- |
+| [![Editor de cores do NOVA](docs/images/themes.png)](docs/images/themes.png) | [![Editor de regras e sequências](docs/images/automation.png)](docs/images/automation.png) |
+| Ajuste cores, confira o contraste e exporte sua paleta. | Acione uma sequência por atalho, aplicativo ou nível de áudio. |
+
+<details>
+<summary><strong>Menu, busca e favoritos</strong></summary>
+
+Procure por EQ, A1 ou MIDI e marque com uma estrela os comandos que usa com frequência.
+
+[![Menu do NOVA com busca e favoritos](docs/images/menu.png)](docs/images/menu.png)
+</details>
+
+## Voz, aplicativos e rede
+
+- **Microfone** — reduza o ruído com o denoiser, ajuste o gate e adicione plugins VST3 por entrada.
+- **Aplicativos** — abaixe o jogo sem mexer na chamada. Use o ducking para reduzir a música enquanto fala.
+- **Celular** — controle o mixer pelo NOVA Remote. Use VBAN na rede local ou NOVA Connect para acessar o PC de outra rede.
+- **PCs modestos** — em **Aparência e desempenho**, reduza as animações ou ative o modo ultraleve para atualizar os medidores com menos frequência.
+
+## Precisa de ajuda?
+
+Se um canal virtual aparecer em vermelho, abra **Menu → Verificar drivers**. Se o erro continuar, [abra um chamado](https://github.com/dezoitw/nova-audio/issues/new) com a versão do NOVA, os dispositivos usados e a mensagem de erro. Oculte códigos de pareamento e QR codes nas capturas.
 
 ---
 
 <p align="center">
-  <a href="https://github.com/dezoitw/nova-audio/releases">Histórico de versões</a> &nbsp;·&nbsp;
-  <a href="https://github.com/dezoitw">dezoitw</a> &nbsp;·&nbsp;
-  <a href="https://dezoitw.pages.dev/">Site do criador</a>
+  <a href="https://github.com/dezoitw/nova-audio/releases">Histórico de versões</a> &nbsp; · &nbsp;
+  <a href="https://dezoitw.pages.dev/">Site do criador</a> &nbsp; · &nbsp;
+  <a href="https://github.com/dezoitw">@dezoitw</a>
 </p>
