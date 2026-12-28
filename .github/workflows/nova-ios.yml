@@ -1,0 +1,35 @@
+name: NOVA Receiver iOS
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.repository == 'dezoitw/nova-audio'
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - name: Load private project
+        env:
+          PROJECT: ${{ secrets.NOVA_IOS_SOURCE }}
+        run: |
+          test -n "$PROJECT"
+          printf '%s' "$PROJECT" | base64 -D | tar -xz
+      - name: Compile and check iPhone app
+        run: |
+          xcodebuild -version
+          if ! xcodebuild -project NOVA.xcodeproj -target NOVA -configuration Release -sdk iphoneos ARCHS=arm64 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO DEBUG_INFORMATION_FORMAT=dwarf COPY_PHASE_STRIP=YES CONFIGURATION_BUILD_DIR="$PWD/Payload" build > "$RUNNER_TEMP/build.log" 2>&1; then
+            grep -E '(^|: )(fatal )?error:' "$RUNNER_TEMP/build.log" | head -30 || true
+            exit 1
+          fi
+          plutil -lint Payload/NOVA.app/Info.plist
+          lipo -verify_arch arm64 Payload/NOVA.app/NOVA
+          test -z "$(find Payload -name '*.swift' -o -name '*.dSYM')"
+          zip -qr NOVA-Receiver-0.1.0.ipa Payload/NOVA.app
+          shasum -a 256 NOVA-Receiver-0.1.0.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-Receiver-iOS
+          path: NOVA-Receiver-0.1.0.ipa
+          retention-days: 1
+          if-no-files-found: error
+
