@@ -22,7 +22,7 @@ jobs:
             exit 1
           fi
           plutil -lint Payload/NOVA.app/Info.plist
-          lipo -verify_arch arm64 Payload/NOVA.app/NOVA
+          lipo Payload/NOVA.app/NOVA -verify_arch arm64
           test -z "$(find Payload -name '*.swift' -o -name '*.dSYM')"
           zip -qr NOVA-Receiver-0.1.0.ipa Payload/NOVA.app
           shasum -a 256 NOVA-Receiver-0.1.0.ipa
