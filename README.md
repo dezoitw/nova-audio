@@ -5,7 +5,7 @@
   Mixer para Windows com motor em Rust, canais virtuais e efeitos de voz em tempo real.
 </p>
 <p align="center">
-  <a href="https://github.com/dezoitw/nova-audio/releases/download/v0.22.1/NovaAudio-Setup-0.22.1-Preview.exe"><img src="docs/images/download.svg" width="270" alt="Baixar NOVA Audio para Windows"></a><br>
+  <a href="https://github.com/dezoitw/nova-audio/releases/download/v0.22.2/NovaAudio-Setup-0.22.2-Preview.exe"><img src="docs/images/download.svg" width="270" alt="Baixar NOVA Audio para Windows"></a><br>
   <sub>Windows x64 · Instalador EXE · Prévia para testes</sub>
 </p>
 <p align="center">
